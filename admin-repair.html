@@ -449,7 +449,7 @@
         <td>${esc(u.phone)}</td>
         <td><a href="mailto:${esc(u.email)}" style="color:var(--primary)">${esc(u.email)}</a></td>
         <td><span class="badge ${u.status}">${{pending:'待審核',approved:'已開通',rejected:'已拒絕'}[u.status]||u.status}</span></td>
-        <td style="white-space:nowrap">${actions}</td>
+        <td style="white-space:nowrap">${actions} <button class="action-btn reject" onclick="deleteUser(${u.id})" title="僅限沒有報修案件的帳號">🗑 刪除</button></td>
       </tr>`;
     }).join('');
   }
@@ -462,6 +462,16 @@
       headers:{'Content-Type':'application/json','x-session-token':adminKey},
       body: JSON.stringify({status})
     });
+    loadUsers();
+  };
+
+  window.deleteUser = async function(id){
+    if(!confirm('確定要刪除此帳號？此動作無法復原。\n（有報修案件的帳號無法刪除，請改用停用）')) return;
+    try {
+      const r = await fetch(API+'/users/'+id, { method:'DELETE', headers:{'x-session-token':adminKey} });
+      const d = await r.json().catch(() => ({}));
+      if(!r.ok){ alert(d.error || '刪除失敗'); return; }
+    } catch(e) { alert('刪除失敗：' + e.message); return; }
     loadUsers();
   };
 
