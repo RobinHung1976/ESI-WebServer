@@ -219,10 +219,15 @@
 
   <!-- ══ TICKETS SECTION ══ -->
   <div id="secTickets" style="display:none">
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="font-size:.8rem;color:var(--muted)">勾選後可刪除（僅限超級管理員，無法復原）</span>
+      <button id="ticketDelBtn" class="action-btn reject" onclick="deleteSelectedTickets()" disabled>🗑 刪除選取（<span id="ticketSelCount">0</span>）</button>
+    </div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
+            <th style="width:32px"><input type="checkbox" id="ticketSelAll" onclick="toggleAllTickets(this)" title="全選"></th>
             <th>案件編號</th>
             <th>時間</th>
             <th>公司</th>
@@ -475,6 +480,36 @@
     loadUsers();
   };
 
+  window.updateTicketSel = function(){
+    const all = document.querySelectorAll('.ticket-sel'), n = document.querySelectorAll('.ticket-sel:checked').length;
+    document.getElementById('ticketSelCount').textContent = n;
+    document.getElementById('ticketDelBtn').disabled = n === 0;
+    const sa = document.getElementById('ticketSelAll'); if (sa) sa.checked = all.length > 0 && n === all.length;
+  };
+  window.toggleAllTickets = function(box){
+    document.querySelectorAll('.ticket-sel').forEach(c => { c.checked = box.checked; });
+    updateTicketSel();
+  };
+  window.deleteSelectedTickets = async function(){
+    const sel = [...document.querySelectorAll('.ticket-sel:checked')];
+    if (!sel.length) return;
+    const nos = sel.map(c => c.dataset.no);
+    if (!confirm('確定要永久刪除以下 ' + nos.length + ' 筆案件（含對話紀錄與附件）？此動作無法復原。\n\n'
+                 + nos.slice(0, 20).join('\n') + (nos.length > 20 ? '\n…' : ''))) return;
+    try {
+      const r = await fetch(API + '/tickets/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-session-token': adminKey },
+        body: JSON.stringify({ ids: sel.map(c => Number(c.value)) })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { alert(d.error || '刪除失敗'); return; }
+      setStatus('ok', '已刪除 ' + d.deleted + ' 筆案件');
+    } catch (e) { alert('刪除失敗：' + e.message); return; }
+    await loadTickets();
+    updateTicketSel();
+  };
+
   /* ── LOAD TICKETS ── */
   async function loadTickets(){
     try {
@@ -487,7 +522,7 @@
       document.getElementById('sTicketTotal').textContent = rows.length;
       document.getElementById('sTicketOpen').textContent  = rows.filter(t=>t.status!=='closed').length;
       const tbody = document.getElementById('ticketsBody');
-      if(!rows.length){ tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--muted)">沒有案件</td></tr>'; return; }
+      if(!rows.length){ tbody.innerHTML='<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--muted)">沒有案件</td></tr>'; return; }
       const pMap={low:'輕微',normal:'中等',urgent:'緊急'};
       const sMap={open:'處理中',progress:'進行中',closed:'已結案'};
       tbody.innerHTML = rows.map(t=>{
@@ -507,6 +542,7 @@
           : '<span style="color:var(--muted);font-size:.8rem">已結案</span>';
         const msgBtn = '<button onclick="openMsgModal('+t.id+',\''+esc(t.ticket_no)+'\')" style="display:block;width:100%;margin-bottom:6px;padding:4px 10px;background:#f0f4ff;color:#0052cc;border:1.5px solid #c8d8f0;border-radius:6px;font-size:.78rem;cursor:pointer">💬 對話記錄</button>';
         return '<tr>'
+          +'<td><input type="checkbox" class="ticket-sel" value="'+t.id+'" data-no="'+esc(t.ticket_no)+'" onchange="updateTicketSel()"></td>'
           +'<td style="font-family:monospace;font-size:.8rem;white-space:nowrap">'+esc(t.ticket_no)+'</td>'
           +'<td style="font-size:.8rem;color:var(--muted);white-space:nowrap">'+dt+'</td>'
           +'<td>'+esc(t.company)+'</td>'
@@ -514,7 +550,7 @@
           +'<td>'+esc(t.product_type)+'</td>'
           +'<td><span class="badge '+t.priority+'">'+(pMap[t.priority]||t.priority)+'</span></td>'
           +'<td><span class="badge '+t.status+'">'+(sMap[t.status]||t.status)+'</span></td>'
-          +'<td class="desc-cell">'+t.description.replace(/\n/g,'<br>')+'</td>'
+          +'<td class="desc-cell">'+esc(t.description).replace(/\n/g,'<br>')+'</td>'
           +'<td style="white-space:nowrap;font-size:.82rem">'+assignedCell+'</td>'
           +'<td style="white-space:nowrap">'+msgBtn+statusCell+'</td>'
           +'</tr>';
@@ -604,7 +640,7 @@
         const dt = new Date(m.created_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',month:'2-digit',day:'2-digit'});
         return `<div class="msg-bubble ${m.sender_type}">
           <div class="msg-meta">${esc(m.sender_name)} ・ ${dt}</div>
-          <div style="white-space:pre-wrap">${m.message.includes('/assets/uploads/') ? m.message.replace(/\n/g,'<br>') : esc(m.message)}</div>
+          <div style="white-space:pre-wrap">${linkUploads(esc(m.message))}</div>
         </div>`;
       }).join('');
       thread.scrollTop = thread.scrollHeight;
@@ -716,7 +752,9 @@
     document.getElementById('apiDot').className='api-dot '+s;
     document.getElementById('apiStatus').textContent=msg;
   }
-  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  // 內容已先跳脫，只把 /assets/uploads/<檔名> 轉成連結
+  function linkUploads(s){ return s.replace(/\/assets\/uploads\/[A-Za-z0-9._-]+/g, u => '<a href="'+u+'" target="_blank" rel="noopener">'+u.split('/').pop()+'</a>'); }
 })();
 </script>
 <script>
