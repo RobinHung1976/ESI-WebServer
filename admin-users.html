@@ -184,6 +184,7 @@
           <label class="module-chip" data-module="contact"><input type="checkbox" value="contact"/>洽詢管理</label>
           <label class="module-chip" data-module="repair"><input type="checkbox" value="repair"/>報修管理</label>
           <label class="module-chip" data-module="news"><input type="checkbox" value="news"/>文章審核</label>
+          <label class="module-chip" data-module="cmdb"><input type="checkbox" value="cmdb"/>CMDB 組態管理</label>
         </div>
       </div>
 
@@ -226,6 +227,7 @@
       <label class="module-chip" data-module="contact"><input type="checkbox" value="contact"/>洽詢管理</label>
       <label class="module-chip" data-module="repair"><input type="checkbox" value="repair"/>報修管理</label>
       <label class="module-chip" data-module="news"><input type="checkbox" value="news"/>文章審核</label>
+      <label class="module-chip" data-module="cmdb"><input type="checkbox" value="cmdb"/>CMDB 組態管理</label>
     </div>
     <div class="perm-actions">
       <button onclick="closePermModal()" style="padding:9px 20px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-family:inherit;font-size:.88rem;cursor:pointer">取消</button>
@@ -385,7 +387,7 @@
     }
   };
 
-  const MODULE_NAMES = { contact:'洽詢管理', repair:'報修管理', news:'文章審核' };
+  const MODULE_NAMES = { contact:'洽詢管理', repair:'報修管理', news:'文章審核', cmdb:'CMDB 組態管理' };
 
   function renderAdmins(rows){
     const tbody = document.getElementById('adminsBody');
