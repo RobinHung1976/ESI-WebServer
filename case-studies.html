@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page.title">Teams 電話與 AudioCodes SBC 導入案例｜學校・科技・金融｜ESI 易通科技</title>
+  <meta name="description" content="三個 ESI 易通科技導入案例：國際學校、跨國科技公司與證券商，以 AudioCodes 閘道器串接 Avaya 總機、Teams Direct Routing 與 Deltapath。" data-i18n-attr="content:page.desc" />
+  <link rel="canonical" href="https://www.esi-asia.com.tw/case-studies.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ESI Taiwan" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="Teams 電話與 AudioCodes SBC 導入案例｜學校・科技・金融｜ESI 易通科技" />
+  <meta property="og:description" content="三個 ESI 易通科技導入案例：國際學校、跨國科技公司與證券商，以 AudioCodes 閘道器串接 Avaya 總機、Teams Direct Routing 與 Deltapath。" />
+  <meta property="og:url" content="https://www.esi-asia.com.tw/case-studies.html" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Brand logo inline ── */
+    .brand-logo{display:inline-flex;align-items:center;text-decoration:none;gap:0}
+    .brand-esi-mark{display:inline-flex;align-items:flex-start;position:relative;line-height:1}
+    .brand-esi-es{font-family:'Arial Black','Arial',sans-serif;font-size:2.6rem;font-weight:900;font-style:normal;color:#fff;letter-spacing:.02em;line-height:1;text-shadow:0 0 18px rgba(255,255,255,.35)}
+    .brand-esi-i-wrap{position:relative;display:inline-flex;align-items:flex-start}
+    .brand-esi-i{font-family:'Arial Black','Arial',sans-serif;font-size:2.6rem;font-weight:900;font-style:normal;color:#fff;line-height:1;letter-spacing:.02em;text-shadow:0 0 18px rgba(255,255,255,.35)}
+    .brand-esi-dot{position:absolute;top:-.28em;left:50%;transform:translateX(-50%);width:.52em;height:.52em;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ff5555,#cc1111);box-shadow:0 2px 10px rgba(200,0,0,.7)}
+    .brand-divider{width:1.5px;height:44px;background:linear-gradient(to bottom,transparent,rgba(0,229,255,.6),transparent);margin:0 14px}
+    .brand-wordmark{display:flex;flex-direction:column;line-height:1;gap:2px}
+    .brand-sub{font-family:'Noto Sans TC',sans-serif;font-size:.68rem;font-weight:500;color:rgba(180,220,255,.9);letter-spacing:.18em;margin-top:3px}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.esi-asia.com.tw/#organization", "name": "易通科技股份有限公司", "alternateName": ["ESI Taiwan", "Expert System IVR (Asia) Co., Ltd."], "url": "https://www.esi-asia.com.tw/", "telephone": "+886-2-7728-3528", "address": {"@type": "PostalAddress", "streetAddress": "新北大道三段5號18樓之2", "addressLocality": "新莊區", "addressRegion": "新北市", "postalCode": "242", "addressCountry": "TW"}, "email": "sales@esi-asia.com.tw"}, {"@type": "CollectionPage", "name": "Teams 電話系統與 SBC 導入案例", "description": "三個 ESI 易通科技導入案例：國際學校、跨國科技公司與證券商，以 AudioCodes 閘道器串接 Avaya 總機、Teams Direct Routing 與 Deltapath。", "url": "https://www.esi-asia.com.tw/case-studies.html", "inLanguage": "zh-Hant", "publisher": {"@id": "https://www.esi-asia.com.tw/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://www.esi-asia.com.tw/"}, {"@type": "ListItem", "position": 2, "name": "產品方案", "item": "https://www.esi-asia.com.tw/products.html"}, {"@type": "ListItem", "position": 3, "name": "導入案例", "item": "https://www.esi-asia.com.tw/case-studies.html"}]}]}</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-wrap">
+    <a class="brand-logo" href="index.html">
+      <span class="brand-esi-mark">
+        <span class="brand-esi-es">ES</span>
+        <span class="brand-esi-i-wrap">
+          <span class="brand-esi-i">I</span>
+          <span class="brand-esi-dot"></span>
+        </span>
+      </span>
+      <span class="brand-divider"></span>
+      <span class="brand-wordmark">
+        <span style="font-family:'Noto Sans TC',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:.06em;line-height:1.2;text-shadow:0 0 12px rgba(255,255,255,.25)">易通科技</span>
+        <span class="brand-sub">Expert System IVR (Asia) Co., Ltd.</span>
+      </span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="選單" data-i18n-attr="aria-label:common.nav.menuAria">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="main-nav" id="mainNav">
+      <li><a href="index.html" data-i18n="common.nav.home">首頁</a></li>
+      <li class="has-mega">
+        <button><span data-i18n="common.nav.products">產品方案</span>
+          <svg class="nav-arrow" viewBox="0 0 14 14" fill="none">
+            <path d="M2 4.5L7 9.5L12 4.5" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="mega-menu">
+          <div class="mega-col">
+            <h4 data-i18n="common.mega.uc">整合通訊</h4>
+            <a href="products.html#uc">Microsoft Teams Phone</a>
+            <a href="products.html#uc">Zoom Phone</a>
+            <a href="products.html#uc">Deltapath frSIP</a>
+            
+          </div>
+          <div class="mega-col">
+            <h4 data-i18n="common.mega.recording">錄音系統</h4>
+            <a href="products.html#recording">VL2000</a>
+            <a href="products.html#recording" data-i18n="common.product.huadingEuls">華鼎 EULS</a>
+            <a href="products.html#recording" data-i18n="common.product.huadingTcr">華鼎 TCR 2000</a>
+            <a href="products.html#recording">QMS</a>
+          </div>
+          <div class="mega-col">
+            <h4 data-i18n="common.mega.callcenter">Call Center｜IVR</h4>
+            <a href="products.html#callcenter">EICC</a>
+          </div>
+          <div class="mega-col">
+            <h4 data-i18n="common.mega.meeting">會議設備</h4>
+            <a href="products.html#meeting-room">MTR</a>
+            <a href="products.html#meeting-room">無線投影</a>
+            <a href="products.html#meeting-room">ESI-TIK Booking System</a>
+          </div>
+          <div class="mega-col">
+            <h4 data-i18n="common.mega.gateway">Gateway｜SBC</h4>
+            <a href="products.html#gateway">AudioCodes</a>
+            <a href="products.html#gateway">Ribbon</a>
+          </div>
+          <div class="mega-col">
+            <h4 data-i18n="common.mega.ipphone">IP Phone｜Teams Phone</h4>
+            <a href="products.html#ipphone">AudioCodes</a>
+            <a href="products.html#ipphone">Snom</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="about.html" data-i18n="common.nav.about">關於我們</a></li>
+      <li><a href="news.html" data-i18n="common.nav.news">最新消息</a></li>
+      <li><a href="community.html" data-i18n="common.nav.community">交流天地</a></li>
+      <li><a href="support.html" data-i18n="common.nav.support">技術支援</a></li>
+      <li><a href="contact.html" class="nav-cta" data-i18n="common.nav.contact">立即洽詢</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--accent2);background:rgba(245,166,35,.15)">Case Studies</span>
+    <h1 data-i18n="case_studies.t01">Teams 電話系統與 SBC 導入案例</h1>
+    <p class="lead" data-i18n="case_studies.t02">三個真實專案：國際學校、跨國科技公司與證券商，如何用 AudioCodes 閘道器串接既有總機，完成電話系統轉型。基於保密約定，客戶名稱與可辨識的細節已隱去。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="contact.html" data-i18n="common.cta.requestQuote">索取方案報價</a></div>
+  </div>
+</section>
+<section class="section" id="school">
+  <div class="container">
+    <div class="section-heading reveal"><span class="eyebrow">Education</span><h2 data-i18n="case_studies.t03">國際學校：500 多名使用者改用 Teams 電話</h2><p data-i18n="case_studies.t04">以 Direct Routing 取代傳統總機，教師在校外也能用學校號碼聯絡家長。</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:26px"><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t05">規模</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t06">500 多名電話使用者</p></div><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t07">原有系統</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t08">Avaya IP PBX</p></div><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t09">採用方案</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t10">Teams Phone＋AudioCodes Mediant 800</p></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px"><article class="card"><h3 data-i18n="case_studies.t11">客戶需求</h3><ul class="check-list"><li data-i18n="case_studies.t12">汰換舊總機，把電話整合進校內已在使用的 Teams</li><li data-i18n="case_studies.t13">部分人員在國外，需要不受地點限制的分機</li><li data-i18n="case_studies.t14">網路中斷時電話仍要能使用</li></ul></article><article class="card"><h3 data-i18n="case_studies.t15">解決方案</h3><ul class="check-list"><li data-i18n="case_studies.t16">以 AudioCodes 閘道器建立 Direct Routing，並依需求訂製撥號規則</li><li data-i18n="case_studies.t17">建立 OVR 斷線備援，維持網路中斷時的通話</li><li data-i18n="case_studies.t18">以 OVOC 監看通話品質，並自動供裝 500 多部話機</li><li data-i18n="case_studies.t19">串接校園廣播系統，並依上下班時間與特殊節日設定自動語音應答</li></ul></article><article class="card"><h3 data-i18n="case_studies.t20">導入成果</h3><ul class="check-list"><li data-i18n="case_studies.t21">手機、電腦、桌機共用一支分機，遠距也能接聽學校來電</li><li data-i18n="case_studies.t22">教師外撥顯示學校代表號，不必公開私人電話</li><li data-i18n="case_studies.t23">舉辦 3 場使用者與 2 場 IT 人員教育訓練，協助順利轉換</li></ul></article></div><p style="margin-top:22px"><a class="text-link" href="teams-direct-routing.html" data-i18n="case_studies.t24">了解 Teams Direct Routing 導入 →</a></p>
+  </div>
+</section>
+<section class="section section-alt" id="technology">
+  <div class="container">
+    <div class="section-heading reveal"><span class="eyebrow">Technology</span><h2 data-i18n="case_studies.t25">跨國科技公司：台灣兩個據點同步啟用 Teams 電話</h2><p data-i18n="case_studies.t26">配合海外總公司的全球部署，在保留既有總機的情況下分階段轉換。</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:26px"><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t27">規模</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t28">數千名員工、台灣兩個據點</p></div><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t29">原有系統</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t30">兩台 Avaya 交換機</p></div><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t31">採用方案</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t32">Teams Phone＋AudioCodes Mediant 1000B</p></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px"><article class="card"><h3 data-i18n="case_studies.t33">客戶需求</h3><ul class="check-list"><li data-i18n="case_studies.t34">總公司已採用 Teams 電話，台灣需要在地廠商協助建置</li><li data-i18n="case_studies.t35">既有交換機暫時保留，新舊系統要能互通</li><li data-i18n="case_studies.t36">沿用原有的自動總機</li></ul></article><article class="card"><h3 data-i18n="case_studies.t37">解決方案</h3><ul class="check-list"><li data-i18n="case_studies.t38">兩個據點各設一台 AudioCodes 閘道器，一端接 E1 市話，一端以 Direct Routing 接 Teams</li><li data-i18n="case_studies.t39">閘道器與 Avaya 交換機串接，新舊分機可以互撥</li><li data-i18n="case_studies.t40">自動總機與兩地閘道器互連，判斷來電流向</li></ul></article><article class="card"><h3 data-i18n="case_studies.t41">導入成果</h3><ul class="check-list"><li data-i18n="case_studies.t42">各據點的設備由總部統一管理，不必逐點派專人</li><li data-i18n="case_studies.t43">員工以行動分機隨時接聽公司電話</li><li data-i18n="case_studies.t44">與國外據點通話走網路，降低國際話費</li></ul></article></div><p style="margin-top:22px"><a class="text-link" href="audiocodes-sbc.html" data-i18n="case_studies.t45">查看 AudioCodes SBC 型號 →</a></p>
+  </div>
+</section>
+<section class="section" id="finance">
+  <div class="container">
+    <div class="section-heading reveal"><span class="eyebrow">Financial Services</span><h2 data-i18n="case_studies.t46">證券商：保留總機與錄音，加上行動分機</h2><p data-i18n="case_studies.t47">符合交易錄音要求，同時支援居家辦公與異地備援。</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:26px"><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t48">規模</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t49">總公司與多個分公司</p></div><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t50">原有系統</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t51">Avaya 交換機</p></div><div class="panel" style="padding:16px 18px"><p style="font-size:.82rem;color:var(--muted);margin:0 0 4px" data-i18n="case_studies.t52">採用方案</p><p style="font-weight:700;margin:0" data-i18n="case_studies.t53">Deltapath UC＋AudioCodes E1 閘道器</p></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px"><article class="card"><h3 data-i18n="case_studies.t54">客戶需求</h3><ul class="check-list"><li data-i18n="case_studies.t55">居家辦公或異地備援時，員工仍能接聽電話</li><li data-i18n="case_studies.t56">保留現有電話號碼與 Avaya 交換機</li><li data-i18n="case_studies.t57">依金管會規定，交易通話須全程錄音並保存</li></ul></article><article class="card"><h3 data-i18n="case_studies.t58">解決方案</h3><ul class="check-list"><li data-i18n="case_studies.t59">在總公司建置 Deltapath UC 平台，透過 AudioCodes E1 閘道器與 Avaya 並存互撥</li><li data-i18n="case_studies.t60">Deltapath 主機採 HA 高可用架構，確保備援</li><li data-i18n="case_studies.t61">各分公司設置閘道器與總公司整合，並作為分公司交換機的備援</li></ul></article><article class="card"><h3 data-i18n="case_studies.t62">導入成果</h3><ul class="check-list"><li data-i18n="case_studies.t63">保留既有話機與交換機，降低初期建置成本</li><li data-i18n="case_studies.t64">集團內互撥走網路，不需通話費</li><li data-i18n="case_studies.t65">同一使用者可用手機 App、IP 話機與電腦接聽，日後可依需求增購授權</li></ul></article></div><p style="margin-top:22px"><a class="text-link" href="products.html#uc" data-i18n="case_studies.t66">查看整合通訊方案 →</a></p>
+  </div>
+</section>
+<section class="section cta-section">
+  <div class="container cta-box">
+    <div><h2 data-i18n="case_studies.t67">您的情況和這些案例相似嗎？</h2><p data-i18n="case_studies.t68">提供目前的總機型號、分機數與線路類型，我們協助評估合適的做法。</p></div>
+    <a class="btn btn-primary" href="contact.html" data-i18n="common.nav.contact">立即洽詢</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand-footer">ESI Taiwan</div>
+      <p>易通科技股份有限公司<br><span data-i18n="common.footer.tagline">整合通訊、視訊協作、客服中心與企業顧問服務。</span></p>
+    </div>
+    <div>
+      <h4 data-i18n="common.footer.quicklinks">快速連結</h4>
+      <ul class="footer-links">
+        <li><a href="index.html" data-i18n="common.nav.home">首頁</a></li>
+        <li><a href="about.html" data-i18n="common.nav.about">關於我們</a></li>
+        <li><a href="products.html" data-i18n="common.nav.products">產品方案</a></li>
+        <li><a href="news.html" data-i18n="common.nav.news">最新消息</a></li>
+        <li><a href="community.html" data-i18n="common.nav.community">交流天地</a></li>
+        <li><a href="support.html" data-i18n="common.nav.support">技術支援</a></li>
+        <li><a href="contact.html" data-i18n="common.nav.contact">聯絡我們</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="common.footer.contactInfo">聯絡資訊</h4>
+      <ul class="footer-links">
+        <li data-i18n="common.footer.phone">電話：02-77283528</li>
+        <li data-i18n="common.footer.email">Email：sales@esi-asia.com.tw</li>
+        <li data-i18n="common.footer.address">地址：新北市242新莊區新北大道三段5號18樓之2</li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="copyright container">© 2026 Expert System IVR (Asia) Co., Ltd. All Rights Reserved.</div>
+</footer>
+<script>
+  window.ESI_I18N = { en: {
+    "page.title": "Teams Phone & AudioCodes SBC Case Studies | ESI Taiwan",
+    "page.desc": "Three ESI Taiwan case studies: an international school, a multinational technology company and a securities firm, using AudioCodes gateways with Avaya, Teams Direct Routing and Deltapath.",
+    "case_studies.t01": "Teams Phone & SBC Case Studies",
+    "case_studies.t02": "Three real projects: an international school, a multinational technology company and a securities firm, each modernizing its phone system with AudioCodes gateways alongside an existing PBX. Names and identifying details are withheld under confidentiality agreements.",
+    "case_studies.t03": "International school: 500+ users move to Teams Phone",
+    "case_studies.t04": "Direct Routing replaces the PBX, and teachers can call parents from the school number anywhere.",
+    "case_studies.t05": "Size",
+    "case_studies.t06": "500+ phone users",
+    "case_studies.t07": "Existing system",
+    "case_studies.t08": "Avaya IP PBX",
+    "case_studies.t09": "Solution used",
+    "case_studies.t10": "Teams Phone + AudioCodes Mediant 800",
+    "case_studies.t11": "Requirements",
+    "case_studies.t12": "Replace the old PBX and bring calling into Teams, already used on campus",
+    "case_studies.t13": "Extensions that work anywhere, as some staff are overseas",
+    "case_studies.t14": "Phones must keep working during an internet outage",
+    "case_studies.t15": "Solution",
+    "case_studies.t16": "Direct Routing through an AudioCodes gateway with custom dial rules",
+    "case_studies.t17": "OVR survivability keeps calls running during outages",
+    "case_studies.t18": "OVOC monitors call quality, and 500+ phones are provisioned automatically",
+    "case_studies.t19": "Paging system integration and an auto attendant for business hours and holidays",
+    "case_studies.t20": "Results",
+    "case_studies.t21": "One extension across mobile, desktop and desk phone, including remote work",
+    "case_studies.t22": "Outbound calls show the school number, so teachers keep personal numbers private",
+    "case_studies.t23": "Three user and two IT training sessions supported the transition",
+    "case_studies.t24": "Learn about Teams Direct Routing →",
+    "case_studies.t25": "Multinational technology company: two Taiwan sites on Teams Phone",
+    "case_studies.t26": "Aligned with the global rollout, moving in phases while the existing PBXs stay in service.",
+    "case_studies.t27": "Size",
+    "case_studies.t28": "Thousands of employees, two Taiwan sites",
+    "case_studies.t29": "Existing system",
+    "case_studies.t30": "Two Avaya PBXs",
+    "case_studies.t31": "Solution used",
+    "case_studies.t32": "Teams Phone + AudioCodes Mediant 1000B",
+    "case_studies.t33": "Requirements",
+    "case_studies.t34": "Headquarters already used Teams Phone and needed a local partner in Taiwan",
+    "case_studies.t35": "Existing PBXs stay for now, so old and new must interwork",
+    "case_studies.t36": "Keep the existing auto attendant",
+    "case_studies.t37": "Solution",
+    "case_studies.t38": "One AudioCodes gateway per site, connecting E1 trunks to Teams through Direct Routing",
+    "case_studies.t39": "Gateways connect to the Avaya PBXs so old and new extensions can call each other",
+    "case_studies.t40": "The auto attendant links to both gateways to route incoming calls",
+    "case_studies.t41": "Results",
+    "case_studies.t42": "Central management of all sites with no dedicated staff at each",
+    "case_studies.t43": "Staff answer company calls anywhere with mobile extensions",
+    "case_studies.t44": "Calls to overseas sites run over IP, cutting international charges",
+    "case_studies.t45": "See AudioCodes SBC models →",
+    "case_studies.t46": "Securities firm: mobile extensions with the PBX and recording retained",
+    "case_studies.t47": "Meets trade recording requirements while supporting remote work and site failover.",
+    "case_studies.t48": "Size",
+    "case_studies.t49": "Head office and multiple branches",
+    "case_studies.t50": "Existing system",
+    "case_studies.t51": "Avaya PBX",
+    "case_studies.t52": "Solution used",
+    "case_studies.t53": "Deltapath UC + AudioCodes E1 gateway",
+    "case_studies.t54": "Requirements",
+    "case_studies.t55": "Staff must still take calls when working remotely or during site failover",
+    "case_studies.t56": "Keep existing phone numbers and the Avaya PBX",
+    "case_studies.t57": "Trading calls must be fully recorded and retained under FSC rules",
+    "case_studies.t58": "Solution",
+    "case_studies.t59": "Deltapath UC at head office, interworking with Avaya through an AudioCodes E1 gateway",
+    "case_studies.t60": "Deltapath runs in a high availability pair",
+    "case_studies.t61": "Gateways at each branch connect to head office and back up the branch PBXs",
+    "case_studies.t62": "Results",
+    "case_studies.t63": "Existing phones and PBX are kept, lowering initial cost",
+    "case_studies.t64": "Internal calls run over IP at no call charge",
+    "case_studies.t65": "Users answer on mobile app, IP phone or computer, and licenses can be added as needed",
+    "case_studies.t66": "See unified communications solutions →",
+    "case_studies.t67": "Does your situation sound similar?",
+    "case_studies.t68": "Tell us your PBX model, extension count and line types, and we will help assess the right approach."
+} };
+</script>
+<script src="i18n.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
