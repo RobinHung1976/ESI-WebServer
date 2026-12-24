@@ -89,7 +89,8 @@
       vertical-align:top;color:var(--text);
     }
     .enq-table tr:last-child td{border-bottom:none}
-    .enq-table tr:nth-child(even) td{background:rgba(0,82,204,.03)}
+    .enq-table tr:nth-child(4n+3) td,.enq-table tr:nth-child(4n+4) td{background:rgba(0,82,204,.03)}
+    .enq-table tr.enq-row td{border-bottom:none}
     .enq-table tr:hover td{background:rgba(0,82,204,.06)}
 
     /* type badge */
@@ -100,9 +101,7 @@
     }
 
     /* message expand */
-    .msg-short{cursor:pointer;color:var(--muted)}
-    .msg-full{display:none;margin-top:6px;color:var(--text);white-space:pre-wrap;line-height:1.6}
-    .msg-toggle{font-size:.75rem;color:var(--primary);cursor:pointer;margin-top:4px;display:inline-block}
+    .enq-table .msg-row td{padding-top:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 
     /* del button */
     .del-btn{
@@ -245,12 +244,11 @@
           <th style="width:170px">Email</th>
           <th style="width:110px">電話</th>
           <th style="width:80px">需求</th>
-          <th>說明內容</th>
           <th style="width:60px">操作</th>
         </tr>
       </thead>
       <tbody id="enqBody">
-        <tr><td colspan="8" class="table-msg">載入中…</td></tr>
+        <tr><td colspan="7" class="table-msg">載入中…</td></tr>
       </tbody>
     </table>
   </div>
@@ -389,27 +387,22 @@
   function renderRows(rows){
     const tbody = document.getElementById('enqBody');
     if(!rows.length){
-      tbody.innerHTML = '<tr><td colspan="8" class="table-msg">目前沒有洽詢記錄</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="table-msg">目前沒有洽詢記錄</td></tr>';
       return;
     }
     tbody.innerHTML = rows.map(r => {
       const dt = new Date(r.created_at);
       const dateStr = dt.toLocaleDateString('zh-TW') + ' ' + dt.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
-      const msgShort = esc(r.message.slice(0,30)) + (r.message.length>30?'…':'');
-      return `<tr>
+      return `<tr class="enq-row">
         <td style="font-size:.8rem;color:var(--muted);white-space:nowrap">${dateStr}</td>
         <td><strong>${esc(r.name)}</strong></td>
         <td style="color:var(--muted)">${esc(r.company||'—')}</td>
         <td><a href="mailto:${esc(r.email)}" style="color:var(--primary)">${esc(r.email)}</a></td>
         <td style="color:var(--muted)">${esc(r.phone||'—')}</td>
         <td><span class="type-badge">${esc(r.type||'其他')}</span></td>
-        <td>
-          <div class="msg-short" onclick="toggleMsg(this)">${msgShort}</div>
-          <div class="msg-full">${esc(r.message)}</div>
-          ${r.message.length>30?`<span class="msg-toggle" onclick="toggleMsg(this.previousElementSibling.previousElementSibling)">展開 ▾</span>`:''}
-        </td>
         <td><button class="del-btn" onclick="delRow(${r.id},this)">刪除</button></td>
-      </tr>`;
+      </tr>
+      <tr class="msg-row"><td colspan="7">${esc(r.message)}</td></tr>`;
     }).join('');
   }
 
@@ -442,16 +435,6 @@
       btn.disabled = false;
       btn.textContent = '刪除';
     }
-  };
-
-  /* ── TOGGLE MSG ── */
-  window.toggleMsg = function(shortEl){
-    const full   = shortEl.nextElementSibling;
-    const toggle = full.nextElementSibling;
-    const open   = full.style.display === 'block';
-    full.style.display   = open ? 'none' : 'block';
-    shortEl.style.display= open ? '' : 'none';
-    if(toggle) toggle.textContent = open ? '展開 ▾' : '收合 ▴';
   };
 
   /* ── FILTER CHIPS ── */
