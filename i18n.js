@@ -138,6 +138,7 @@
 
     var qIdx = href.indexOf('?');
     var path = qIdx >= 0 ? href.slice(0, qIdx) : href;
+    if (/\.[a-z0-9]+$/i.test(path) && !/\.html?$/i.test(path)) return href + hash; // PDF、圖片等檔案不帶語言參數
     var query = qIdx >= 0 ? href.slice(qIdx + 1) : '';
     var params = new URLSearchParams(query);
     if (lang === 'en') params.set('lang', 'en'); else params.delete('lang');
